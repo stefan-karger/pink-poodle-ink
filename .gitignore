@@ -1,0 +1,6 @@
+node_modules/
+.cache/
+# Privat, nur lokal: Originalfotos und Rückmeldungen aus dem Chat
+assets/raw/photos/
+assets/processed/photo-cutouts/
+docs/feedback/

@@ -1,0 +1,200 @@
+<!doctype html><meta charset="utf-8"><script>
+// Puppen-Rig: baut Posen aus EINEM Master-Bild, damit das Gesicht garantiert gleich bleibt.
+// Alle Koordinaten beziehen sich auf das 1024er-Original.
+const RIG = {
+  office97:  { eyes: [[460,243],[562,243]], r: 14, mouth: [513,396,34], chin: 428, neck: [430,597,388,431], earCut: 427, pivot: [513,440], line: '#0b0b0e', lid: '#2c2c33', lw: 4 },
+  'office97-halsband': { eyes: [[460,243],[562,243]], r: 14, mouth: [513,396,34], chin: 428, neck: [425,598,413,441], earCut: 427, pivot: [513,440], line: '#0b0b0e', lid: '#2c2c33', lw: 4 },
+  flash:     { eyes: [[460,224],[566,224]], r: 14, mouth: [511,377,36], chin: 408, neck: [417,603,392,421], earCut: 419, pivot: [511,420], line: '#120e0b', lid: '#221d19', lw: 4 },
+  paperclip: { eyes: [[440,264],[552,266]], r: 13, mouth: [494,424,38], chin: 455, neck: [406,588,443,472], earCut: 474, pivot: [496,470], line: '#0e0b0a', lid: '#2a2523', lw: 3 },
+};
+const N = 1024;
+const cv = (w = N, h = N) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+// Green-Screen raus: Pixel = a*Figur + (1-a)*Grün, also a zurückrechnen und Grün abziehen (kein grüner Saum)
+function key(img) {
+  const c = cv(), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const spill = p[i+1] - Math.max(p[i], p[i+2]);
+    let a = 1 - spill / 235;
+    if (a > .88) { if (spill > 0 && p[i+2] < 90) p[i+1] = Math.max(p[i], p[i+2]); continue; }
+    if (a < .1) { p[i+3] = 0; continue; }
+    p[i]   = Math.min(255, p[i] / a);
+    p[i+2] = Math.min(255, p[i+2] / a);
+    p[i+1] = Math.min(255, Math.max(0, (p[i+1] - (1-a) * 255) / a), Math.max(p[i], p[i+2]));
+    p[i+3] = a * 255;
+  }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+
+function headPath(x, g) {
+  const [l, r, side, mid] = g.neck;
+  x.beginPath(); x.moveTo(0, 0); x.lineTo(N, 0); x.lineTo(N, g.earCut); x.lineTo(r, g.earCut); x.lineTo(r, side);
+  x.quadraticCurveTo((l + r) / 2, mid * 2 - side, l, side); x.lineTo(l, g.earCut); x.lineTo(0, g.earCut); x.closePath();
+}
+function eye(x, g, [ex, ey], { dx = 0, dy = 0, s = 1, lid = 0, tilt = 0 }) {
+  const r = g.r * s;
+  x.save(); x.translate(ex, ey);
+  // altes Auge weich übermalen
+  x.save(); x.filter = 'blur(3px)'; x.fillStyle = g.lid; x.beginPath(); x.ellipse(0, 0, g.r * 1.45, g.r * 1.35, 0, 0, 7); x.fill(); x.restore();
+  x.beginPath(); x.ellipse(0, 0, r * 1.22, r * 1.05, 0, 0, 7); x.fillStyle = '#e9e2d8'; x.fill();
+  x.save(); x.clip();
+  const ix = dx * r, iy = dy * r;
+  const gr = x.createRadialGradient(ix, iy + r * .3, 1, ix, iy, r * .95); gr.addColorStop(0, '#8a4a26'); gr.addColorStop(1, '#2c130a');
+  x.fillStyle = gr; x.beginPath(); x.arc(ix, iy, r * .92, 0, 7); x.fill();
+  x.fillStyle = '#080506'; x.beginPath(); x.arc(ix, iy, r * .5, 0, 7); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(ix - r * .28, iy - r * .34, r * .2, 0, 7); x.fill();
+  if (lid) { x.rotate(tilt); x.fillStyle = g.lid; x.fillRect(-r * 2, -r * 2, r * 4, r * (.95 + lid)); x.fillStyle = g.line; x.fillRect(-r * 2, r * (lid - 1.05), r * 4, g.lw); }
+  x.restore();
+  x.strokeStyle = g.line; x.lineWidth = g.lw; x.beginPath(); x.ellipse(0, 0, r * 1.22, r * 1.05, 0, 0, 7); x.stroke();
+  x.restore();
+}
+function closed(x, g, [ex, ey]) {
+  x.save(); x.translate(ex, ey);
+  x.save(); x.filter = 'blur(3px)'; x.fillStyle = g.lid; x.beginPath(); x.ellipse(0, 0, g.r * 1.5, g.r * 1.4, 0, 0, 7); x.fill(); x.restore();
+  x.lineCap = 'round';
+  // heller Schimmer unter der dunklen Linie, sonst ist ein geschlossenes Auge auf schwarzem Fell unsichtbar
+  x.strokeStyle = 'rgba(214,190,170,.75)'; x.lineWidth = g.lw * .9; x.beginPath(); x.ellipse(0, -1, g.r * 1.15, g.r * .62, 0, .25, Math.PI - .25); x.stroke();
+  x.strokeStyle = g.line; x.lineWidth = g.lw * 1.2; x.beginPath(); x.ellipse(0, -5, g.r * 1.2, g.r * .62, 0, .15, Math.PI - .15); x.stroke();
+  x.restore();
+}
+function jaw(x, g, src, open, tongue) {
+  const [mx, my, mw] = g.mouth, h = g.chin - my;
+  const chin = cv(), k = chin.getContext('2d');
+  k.save(); k.filter = 'blur(2px)'; k.beginPath(); k.moveTo(mx - mw, my); k.quadraticCurveTo(mx, my + 9, mx + mw, my); k.quadraticCurveTo(mx + mw, my + h, mx, my + h + 3); k.quadraticCurveTo(mx - mw, my + h, mx - mw, my); k.fill(); k.restore();
+  k.globalCompositeOperation = 'source-in'; k.drawImage(src, 0, 0);
+  x.save(); x.beginPath(); x.moveTo(mx - mw * .82, my - 1); x.quadraticCurveTo(mx, my + 3, mx + mw * .82, my - 1);
+  x.bezierCurveTo(mx + mw * .7, my + open * 1.5, mx - mw * .7, my + open * 1.5, mx - mw * .82, my - 1);
+  const deep = x.createLinearGradient(0, my, 0, my + open * 1.2); deep.addColorStop(0, '#12060a'); deep.addColorStop(1, '#5e1a28');
+  x.fillStyle = deep; x.fill(); x.strokeStyle = g.line; x.lineWidth = g.lw; x.stroke(); x.restore();
+  x.drawImage(chin, 0, open);
+  if (tongue) {
+    const w = mw * .58, L = 62;
+    x.save(); x.beginPath(); x.moveTo(mx - w, my + 2); x.lineTo(mx + w, my + 2); x.bezierCurveTo(mx + w * 1.15, my + L * .7, mx + w, my + L + 12, mx, my + L + 12); x.bezierCurveTo(mx - w, my + L + 12, mx - w * 1.15, my + L * .7, mx - w, my + 2);
+    const gr = x.createLinearGradient(0, my, 0, my + L); gr.addColorStop(0, '#a83a52'); gr.addColorStop(.35, '#ef7f93'); gr.addColorStop(1, '#f08c9c');
+    x.fillStyle = gr; x.fill(); x.strokeStyle = g.line; x.lineWidth = g.lw; x.stroke();
+    x.strokeStyle = 'rgba(130,30,55,.55)'; x.lineWidth = 3; x.beginPath(); x.moveTo(mx, my + 8); x.lineTo(mx, my + L * .75); x.stroke(); x.restore();
+  }
+}
+const POSES = {
+  idle: {}, blink: { closed: 1 }, talk: { open: 13 },
+  judge: { eyes: { dy: -.42, lid: .28, s: 1.12 }, rot: -2, drop: 7 },
+  happy: { open: 17, tongue: 1, rot: 5 },
+  think: { eyes: { dx: .42, dy: -.42, s: 1.08 }, rot: -9 },
+  point: { eyes: { dx: -.5, dy: .05, s: 1.08 }, rot: -6 },
+  alert: { eyes: { s: 1.42 }, open: 9, drop: -9 },
+  sleep: { closed: 1, rot: 9, drop: 13 },
+};
+// Office 97, Wunsch des Inhabers: ganz schwarz (keine braunen Haare), Halsband ab, Variante mit Halsband als Backup
+async function prepOffice97(src) {
+  const g = RIG['office97-halsband'], full = key(await load(src)), x = full.getContext('2d');
+  const d = x.getImageData(0, 0, N, N), p = d.data;
+  for (let y = 0; y < N; y++) for (let X = 0; X < N; X++) {
+    const i = (y * N + X) * 4; if (!p[i+3]) continue;
+    // Augen bleiben braun, Anhänger bleibt pink
+    if (g.eyes.some(([ex, ey]) => Math.hypot(X - ex, y - ey) < g.r + 5) || Math.hypot(X - 503, y - 522) < 22) continue;
+    const warm = Math.min(1, Math.max(0, (p[i] - p[i+2] - 2) / 16)); if (!warm) continue;
+    const L = .3 * p[i] + .59 * p[i+1] + .11 * p[i+2], n = L * .74;
+    p[i] += (n * .97 - p[i]) * warm; p[i+1] += (n * .98 - p[i+1]) * warm; p[i+2] += (n * 1.1 - p[i+2]) * warm;
+  }
+  x.putImageData(d, 0, 0);
+
+  // Körper ohne Kopf, Hals komplett neu: Lockenstruktur von der Brust nach oben geholt
+  const body = cv(), b = body.getContext('2d');
+  b.drawImage(full, 0, 0); b.globalCompositeOperation = 'destination-out'; headPath(b, g); b.fill();
+  b.beginPath(); b.moveTo(418, 400); b.lineTo(606, 400); b.lineTo(606, 446); b.quadraticCurveTo(515, 506, 418, 446); b.fill(); b.clearRect(380, 430, 34, 38); b.clearRect(612, 430, 34, 38);
+  b.globalCompositeOperation = 'source-over';
+  const neck = (c) => { c.beginPath(); c.moveTo(428, 350); c.lineTo(428, 402); c.quadraticCurveTo(415, 409, 419, 422); c.quadraticCurveTo(407, 430, 412, 444); c.quadraticCurveTo(400, 453, 405, 470);
+    c.lineTo(405, 580); c.lineTo(621, 580); c.lineTo(621, 470); c.quadraticCurveTo(626, 453, 614, 444); c.quadraticCurveTo(619, 430, 607, 422); c.quadraticCurveTo(611, 409, 598, 402); c.lineTo(598, 350); c.closePath(); };
+  const patch = cv(), q = patch.getContext('2d');
+  // weiche Maske nach unten, damit keine Naht zur Brust entsteht
+  q.save(); q.filter = 'blur(7px)'; q.beginPath(); q.moveTo(360, 300); q.lineTo(660, 300); q.lineTo(660, 474); q.lineTo(612, 482); q.quadraticCurveTo(515, 556, 412, 482); q.lineTo(360, 474); q.fill(); q.beginPath(); q.arc(503, 520, 39, 0, 7); q.fill(); q.restore();
+  q.globalCompositeOperation = 'source-in'; q.drawImage(full, 0, -150);
+  const shade = q.createLinearGradient(0, 400, 0, 490); shade.addColorStop(0, 'rgba(8,8,11,.72)'); shade.addColorStop(1, 'rgba(8,8,11,0)');
+  q.globalCompositeOperation = 'source-atop'; q.fillStyle = shade; q.fillRect(0, 0, N, N);
+  b.save(); neck(b); b.clip(); b.fillStyle = '#1b1b20'; b.fillRect(400, 340, 230, 105); b.drawImage(patch, 0, 0); b.restore();
+  // Außenkontur links und rechts im Stil der Figur
+  b.strokeStyle = g.line; b.lineWidth = 4.5; b.lineCap = b.lineJoin = 'round';
+  b.beginPath(); b.moveTo(428, 402); b.quadraticCurveTo(415, 409, 419, 422); b.quadraticCurveTo(407, 430, 412, 444); b.quadraticCurveTo(400, 453, 405, 470); b.stroke();
+  b.beginPath(); b.moveTo(598, 402); b.quadraticCurveTo(611, 409, 607, 422); b.quadraticCurveTo(619, 430, 614, 444); b.quadraticCurveTo(626, 453, 621, 470); b.stroke();
+
+  const bare = cv(), e = bare.getContext('2d'); e.drawImage(full, 0, 0); e.globalCompositeOperation = 'destination-out';
+  for (const [a, c] of [[423.5, 440], [590, 602.5]]) e.fillRect(a, 403, c - a, 40);
+  const idle = cv(), k = idle.getContext('2d');
+  k.drawImage(body, 0, 0); k.save(); headPath(k, RIG.office97); k.clip(); k.drawImage(bare, 0, 0); k.restore();
+  // Vorlage mit grünem Hintergrund, falls Nano Banana später echte Posen daraus macht
+  const green = cv(), v = green.getContext('2d'); v.fillStyle = '#00ff00'; v.fillRect(0, 0, N, N); v.drawImage(idle, 0, 0);
+  return { idle: idle.toDataURL(), body: body.toDataURL(), green: green.toDataURL(), halsband: full.toDataURL() };
+}
+// Fassung nach Rückmeldung des Studios: nie frontal schauen, schlanker
+const SIDE = { ...POSES,
+  idle: { eyes: { dx: -.5, dy: .05, s: 1.08 }, rot: -6 }, glance: { eyes: { dx: .5, dy: .02, s: 1.08 }, rot: 3 }, blink: { closed: 1, rot: -6 },
+  talk: { eyes: { dx: -.5, dy: .05, s: 1.08 }, rot: -6, open: 13 }, happy: { eyes: { dx: -.45, dy: -.12, s: 1.08 }, rot: 6, open: 17, tongue: 1 },
+  judge: { eyes: { dx: .52, dy: -.2, lid: .2, s: 1.12 }, rot: -4, drop: 5 }, alert: { eyes: { dx: -.38, dy: 0, s: 1.35 }, rot: -4, open: 9, drop: -8 } };
+RIG['office97-seitenblick'] = RIG.office97;
+async function rig(id, src, bodySrc) {
+  const side = id === 'office97-seitenblick', slim = side ? .86 : 1;
+  const g = RIG[id], full = key(await load(src)), out = {}, body = bodySrc && await load(bodySrc);
+  for (const [pose, o] of Object.entries(side ? SIDE : POSES)) {
+    const head = cv(), h = head.getContext('2d');
+    h.save(); headPath(h, g); h.clip(); h.drawImage(full, 0, 0); h.restore();
+    if (o.closed) g.eyes.forEach((e) => closed(h, g, e));
+    if (o.eyes) g.eyes.forEach((e) => eye(h, g, e, o.eyes));
+    if (o.open) jaw(h, g, full, o.open, o.tongue);
+    const c = cv(), x = c.getContext('2d');
+    x.translate(N / 2 * (1 - slim), 0); x.scale(slim, 1);
+    if (body) x.drawImage(body, 0, 0);
+    else if (!o.rot && !o.drop) { x.drawImage(full, 0, 0); }
+    else {
+      // Körper ohne Kopf, dunkler Hals dahinter, damit beim Neigen keine Lücke entsteht
+      const [l, r, side, mid] = g.neck;
+      x.fillStyle = '#14110f'; x.beginPath(); x.ellipse((l + r) / 2, side + 2, (r - l) / 2 - 12, 40, 0, 0, 7); x.fill();
+      const b = cv(), y = b.getContext('2d'); y.drawImage(full, 0, 0); y.globalCompositeOperation = 'destination-out'; headPath(y, g); y.fill();
+      x.drawImage(b, 0, 0);
+    }
+    x.save(); x.translate(g.pivot[0], g.pivot[1] + (o.drop || 0)); x.rotate((o.rot || 0) * Math.PI / 180); x.translate(-g.pivot[0], -g.pivot[1]); x.drawImage(head, 0, 0); x.restore();
+    out[pose] = c.toDataURL('image/png');
+  }
+  return out;
+}
+// Dünner heller Rand, damit der schwarze Hund auch auf schwarzen Seitenbereichen steht
+async function rim(src, w = 7) {
+  const im = await load(src), c = cv(), x = c.getContext('2d');
+  for (let a = 0; a < 40; a++) x.drawImage(im, Math.cos(a / 40 * 2 * Math.PI) * w, Math.sin(a / 40 * 2 * Math.PI) * w);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = '#f3ead9'; x.fillRect(0, 0, N, N);
+  x.globalCompositeOperation = 'source-over'; x.drawImage(im, 0, 0);
+  return c.toDataURL();
+}
+async function keyOnly(src) { return key(await load(src)).toDataURL('image/png'); }
+
+// Foto-Sticker: Polygon grob drumherum, weißer Schnittrand wie bei einem echten Aufkleber
+const PHOTO = {
+  idle:  { f: '03-sofa-portrait.png', scale: .98, poly: [[700,250],[712,140],[770,50],[860,8],[965,0],[1070,6],[1160,50],[1215,140],[1236,260],[1225,400],[1150,520],[1150,640],[1195,760],[1185,900],[1130,985],[965,1010],[800,985],[738,900],[738,700],[790,560],[715,450]] },
+  judge: { f: '02-gelber-regenmantel.png', scale: 1, poly: [[340,40],[1000,40],[1000,600],[1040,1000],[1030,1110],[960,1215],[880,1255],[800,1290],[700,1235],[595,1180],[515,1060],[440,880],[340,560]] },
+  happy: { f: '05-wald-baumstamm.png', scale: 1.12, poly: [[735,440],[1240,440],[1230,960],[1090,1000],[1080,1170],[1000,1190],[975,1250],[850,1330],[720,1300],[690,1080],[640,900],[700,740]] },
+  alert: { f: '04-haarspangen-garten.png', scale: .92, poly: [[560,300],[690,235],[850,190],[960,225],[1120,420],[1125,640],[1095,880],[1040,1000],[930,1090],[900,1190],[760,1190],[610,1120],[540,920],[490,820],[490,480]] },
+};
+async function photo(pose, src, meta) {
+  const { poly, scale } = PHOTO[pose], img = await load(src);
+  const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
+  const c = cv(img.width, img.height), x = c.getContext('2d');
+  // weich gerundetes Polygon als Maske
+  x.beginPath(); poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], m = [(p[0]+q[0])/2, (p[1]+q[1])/2]; i ? x.quadraticCurveTo(p[0], p[1], ...m) : x.moveTo(...m); });
+  x.quadraticCurveTo(...poly[0], (poly[0][0]+poly[1][0])/2, (poly[0][1]+poly[1][1])/2); x.fill();
+  x.globalCompositeOperation = 'source-in'; x.drawImage(img, 0, 0);
+  // Reste des Freistellers (halbtransparente Schleier) entfernen
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let i = 3; i < p.length; i += 4) p[i] = p[i] < 130 ? 0 : Math.min(255, (p[i] - 130) * 2.6); x.putImageData(d, 0, 0);
+  // echte Bounding-Box
+  let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0; for (let yy = 0; yy < c.height; yy += 2) for (let xx = 0; xx < c.width; xx += 2) if (p[(yy * c.width + xx) * 4 + 3] > 200) { x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); y0 = Math.min(y0, yy); y1 = Math.max(y1, yy); }
+  const B = 22, k = Math.min((N - 2 * B - 10) / (y1 - y0), (N - 2 * B - 10) / (x1 - x0)) * Math.min(1, scale);
+  const fig = cv(), f = fig.getContext('2d'); f.imageSmoothingQuality = 'high'; f.filter = 'brightness(1.12) contrast(1.05)';
+  const w = (x1 - x0) * k, h = (y1 - y0) * k; f.drawImage(c, x0, y0, x1 - x0, y1 - y0, (N - w) / 2, N - B - 4 - h, w, h);
+  const mask = cv(), m = mask.getContext('2d'); for (let a = 0; a < 48; a++) m.drawImage(fig, Math.cos(a / 48 * 2 * Math.PI) * B, Math.sin(a / 48 * 2 * Math.PI) * B);
+  m.globalCompositeOperation = 'source-in'; m.fillStyle = '#fff'; m.fillRect(0, 0, N, N);
+  m.globalCompositeOperation = 'source-over'; m.drawImage(fig, 0, 0);
+  return mask.toDataURL('image/png');
+}
+</script>

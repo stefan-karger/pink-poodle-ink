@@ -1,0 +1,502 @@
+[
+  {
+    "id": "welcome-1",
+    "trigger": "welcome",
+    "pose": "wave",
+    "text": "Hallo, ich bin der Pudel. Es sieht so aus, als hättest du zu viel freie Haut. Schau dich in Ruhe um – ich urteile nur leise.",
+    "actions": [
+      {
+        "label": "Galerie ansehen",
+        "href": "#gallery"
+      }
+    ]
+  },
+  {
+    "id": "welcome-2",
+    "trigger": "welcome",
+    "pose": "idle",
+    "text": "Willkommen bei Pink Poodle Ink. Ja, ich bin echt, nein, ich bin nicht pink. Klick mich an, falls du dich hier verläufst."
+  },
+  {
+    "id": "welcome-3",
+    "trigger": "welcome",
+    "pose": "judge",
+    "text": "Ein neuer Besuch. Ich sitze hier unten rechts und tue so, als würde ich arbeiten. Wenn du was brauchst, tipp mich an.",
+    "actions": [
+      {
+        "label": "Zu den FAQs",
+        "href": "#faq"
+      }
+    ]
+  },
+  {
+    "id": "returning-1",
+    "trigger": "returning",
+    "pose": "happy",
+    "text": "Wieder da? Stark. Die meisten Tattoos reifen im Kopf sowieso erst beim zweiten oder dritten Mal Scrollen.",
+    "actions": [
+      {
+        "label": "Direkt zur Anfrage",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "returning-2",
+    "trigger": "returning",
+    "pose": "blink",
+    "text": "Es sieht so aus, als ob du die Idee doch nicht mehr loswirst. Keine Eile – der Stuhl läuft nicht weg."
+  },
+  {
+    "id": "returning-3",
+    "trigger": "returning",
+    "pose": "wave",
+    "text": "Schön, dich wiederzusehen. Ich hab deinen Platz hier unten warmgehalten. Weiterstöbern oder direkt fragen?",
+    "actions": [
+      {
+        "label": "Preise & Infos",
+        "href": "#prices"
+      }
+    ]
+  },
+  {
+    "id": "section-hero-1",
+    "trigger": "section:hero",
+    "pose": "point",
+    "text": "Wieder ganz oben gelandet? Einmal tief durchatmen und in Ruhe nach unten scrollen – da warten die echten Arbeiten.",
+    "actions": [
+      {
+        "label": "Zur Galerie",
+        "href": "#gallery"
+      }
+    ]
+  },
+  {
+    "id": "section-hero-2",
+    "trigger": "section:hero",
+    "pose": "idle",
+    "text": "Der Einstieg sitzt. Ich bin hier offiziell für die moralische Unterstützung zuständig – und fürs dekorative Herumsitzen."
+  },
+  {
+    "id": "section-hero-3",
+    "trigger": "section:hero",
+    "pose": "blink",
+    "text": "Es sieht so aus, als ob du von vorn anfangen willst. Mach ich beim Spaziergang auch, wenn ich einen guten Stock sehe."
+  },
+  {
+    "id": "section-styles-1",
+    "trigger": "section:styles",
+    "pose": "think",
+    "text": "Viele Stile, null Zwang. Wenn du unsicher bist, welcher zu deiner Idee passt, klärt ihr das ganz entspannt im Gespräch."
+  },
+  {
+    "id": "section-styles-2",
+    "trigger": "section:styles",
+    "pose": "talk",
+    "text": "Stilsuche ist wie Fellpflege: Nicht jeder Schnitt steht jedem. Fahr mal länger über einen Stil, dann sag ich was dazu."
+  },
+  {
+    "id": "section-styles-3",
+    "trigger": "section:styles",
+    "pose": "point",
+    "text": "Es sieht so aus, als suchst du deinen Stil. Kleiner Tipp vom Pudel: Schau, was dich nach zwei Tagen noch begeistert.",
+    "actions": [
+      {
+        "label": "Galerie öffnen",
+        "href": "#gallery"
+      }
+    ]
+  },
+  {
+    "id": "section-gallery-1",
+    "trigger": "section:gallery",
+    "pose": "judge",
+    "text": "Ich hab viele dieser Entwürfe entstehen sehen, während ich daneben lag und ignoriert wurde. Hat sich gelohnt, oder?"
+  },
+  {
+    "id": "section-gallery-2",
+    "trigger": "section:gallery",
+    "pose": "happy",
+    "text": "Gefällt dir was? Merk dir einfach, welche Stimmung oder Linien dir zusagen – kopiert wird hier ohnehin nichts."
+  },
+  {
+    "id": "section-gallery-3",
+    "trigger": "section:gallery",
+    "pose": "point",
+    "text": "Kleiner Blick auf die Details: Saubere Linien brauchen Geduld. Bei mir klappt das mit der Geduld nur für Leckerlis.",
+    "actions": [
+      {
+        "label": "Stile entdecken",
+        "href": "#styles"
+      }
+    ]
+  },
+  {
+    "id": "section-artists-1",
+    "trigger": "section:artists",
+    "pose": "talk",
+    "text": "Das sind die Menschen, die hier wirklich zeichnen und stechen. Ich übernehme nur die Qualitätskontrolle per strengem Blick."
+  },
+  {
+    "id": "section-artists-2",
+    "trigger": "section:artists",
+    "pose": "happy",
+    "text": "Schau dir die Handschriften in Ruhe an – am besten passt ein Tattoo, wenn Motiv und Artist wirklich zusammenpassen."
+  },
+  {
+    "id": "section-artists-3",
+    "trigger": "section:artists",
+    "pose": "blink",
+    "text": "Es sieht so aus, als würdest du das Team mustern. Fair. Ich mustere jeden Gast beim Reinkommen genauso gründlich.",
+    "actions": [
+      {
+        "label": "Unverbindlich anfragen",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "section-prices-1",
+    "trigger": "section:prices",
+    "pose": "talk",
+    "text": "Preise hängen von Größe, Stelle und Aufwand ab. Eine ehrliche Einschätzung bekommst du direkt mit deiner Idee – ganz ohne Druck.",
+    "actions": [
+      {
+        "label": "Idee unverbindlich schildern",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "section-prices-2",
+    "trigger": "section:prices",
+    "pose": "judge",
+    "text": "Es sieht so aus, als würdest du rechnen. Gut so – bei etwas, das bleibt, spart man lieber an anderer Stelle als an der Nadel."
+  },
+  {
+    "id": "section-prices-3",
+    "trigger": "section:prices",
+    "pose": "think",
+    "text": "Ab {{mindestpreis}} geht's los, der Rest richtet sich nach deinem Motiv. Frag lieber kurz nach, statt im Kopf zu raten.",
+    "actions": [
+      {
+        "label": "Zur Anfrage",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "section-aftercare-1",
+    "trigger": "section:aftercare",
+    "pose": "alert",
+    "text": "Pflege-Regel Nummer eins: Nicht kratzen, auch wenn es juckt. Ich spreche aus Erfahrung – bei mir gibt's dann den Kragen."
+  },
+  {
+    "id": "section-aftercare-2",
+    "trigger": "section:aftercare",
+    "pose": "talk",
+    "text": "Unsicher beim Abheilen? Bitte nicht das Internet raten lassen, sondern direkt beim Studio melden ({{kontakt}}).",
+    "actions": [
+      {
+        "label": "Studio kontaktieren",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "section-aftercare-3",
+    "trigger": "section:aftercare",
+    "pose": "raincoat",
+    "text": "Es sieht so aus, als pflegst du ein frisches Tattoo. Kurz gesagt: sauber halten, schonen, und bei Fragen immer ans Studio wenden."
+  },
+  {
+    "id": "section-faq-1",
+    "trigger": "section:faq",
+    "pose": "talk",
+    "text": "Es gibt keine blöden Fragen – höchstens zu spät gestellte. Und falls deine hier fehlt, schreib dem Studio einfach kurz.",
+    "actions": [
+      {
+        "label": "Frage schicken",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "section-faq-2",
+    "trigger": "section:faq",
+    "pose": "blink",
+    "text": "Es sieht so aus, als ob du dich gut vorbereitest. Mag ich. Wer vorbereitet kommt, ist auf der Liege deutlich entspannter."
+  },
+  {
+    "id": "section-faq-3",
+    "trigger": "section:faq",
+    "pose": "think",
+    "text": "Erstes Tattoo und tausend Fragezeichen? Völlig normal. Lies in Ruhe durch – hier drängt dich niemand auf den Stuhl."
+  },
+  {
+    "id": "section-booking-1",
+    "trigger": "section:booking",
+    "pose": "wave",
+    "text": "Du brauchst kein fertiges Kunstwerk – eine grobe Idee, Körperstelle und Wunschgröße reichen völlig für den ersten Kontakt."
+  },
+  {
+    "id": "section-booking-2",
+    "trigger": "section:booking",
+    "pose": "happy",
+    "text": "Kein Druck: Eine Anfrage ist erstmal nur ein Gesprächsstart, kein Vertrag auf Lebenszeit. Das kommt erst später mit Tinte."
+  },
+  {
+    "id": "section-booking-3",
+    "trigger": "section:booking",
+    "pose": "talk",
+    "text": "Es sieht so aus, als willst du einen Termin anfragen. Vergiss nicht die ungefähre Größe – „so mittel“ hilft selten weiter."
+  },
+  {
+    "id": "hover-fineline-1",
+    "trigger": "hover:fineline",
+    "pose": "point",
+    "text": "Fineline: feine Nadeln, ruhige Hand, null Platz für Hektik. Das exakte Gegenteil von meinem Schopf nach dem Aufstehen."
+  },
+  {
+    "id": "hover-fineline-2",
+    "trigger": "hover:fineline",
+    "pose": "think",
+    "text": "Es sieht so aus, als magst du es dezent. Bei Fineline zählt jeder Millimeter – besonders, damit es langfristig gut lesbar bleibt."
+  },
+  {
+    "id": "hover-fineline-3",
+    "trigger": "hover:fineline",
+    "pose": "tattoo",
+    "text": "Zart, klar, unaufdringlich. Ideal, wenn dein Motiv flüstern statt brüllen soll."
+  },
+  {
+    "id": "hover-oldschool-1",
+    "trigger": "hover:oldschool",
+    "pose": "tattoo",
+    "text": "Oldschool: fette Linien, klare Kante, hält gefühlt ewig. Klassiker heißen nicht umsonst Klassiker."
+  },
+  {
+    "id": "hover-oldschool-2",
+    "trigger": "hover:oldschool",
+    "pose": "happy",
+    "text": "Es sieht so aus, als hättest du Geschmack für zeitlose Kontraste. Kräftiges Schwarz steht eben jedem – siehst du ja an mir."
+  },
+  {
+    "id": "hover-oldschool-3",
+    "trigger": "hover:oldschool",
+    "pose": "judge",
+    "text": "Keine halben Sachen, keine schüchternen Schatten. Wenn schon Statement auf der Haut, dann richtig."
+  },
+  {
+    "id": "hover-blackwork-1",
+    "trigger": "hover:blackwork",
+    "pose": "happy",
+    "text": "Blackwork ist im Grunde mein gesamtes Lebenskonzept. Schwarz, kontrastreich und überraschend elegant."
+  },
+  {
+    "id": "hover-blackwork-2",
+    "trigger": "hover:blackwork",
+    "pose": "tattoo",
+    "text": "Viel Tiefe, starke Flächen, null Farb-Ablenkung. Und ja, ich bin bei Schwarz minimal voreingenommen."
+  },
+  {
+    "id": "hover-blackwork-3",
+    "trigger": "hover:blackwork",
+    "pose": "point",
+    "text": "Es sieht so aus, als schlägt dein Herz für sattes Schwarz. Starke Wirkung aus der Ferne wie aus der Nähe."
+  },
+  {
+    "id": "hover-realism-1",
+    "trigger": "hover:realism",
+    "pose": "judge",
+    "text": "Realism braucht Geduld, gute Vorlagen und ein Auge für Licht. Ein Porträt von mir wäre allerdings eine echte Locken-Prüfung."
+  },
+  {
+    "id": "hover-realism-2",
+    "trigger": "hover:realism",
+    "pose": "think",
+    "text": "Es sieht so aus, als magst du es detailverliebt. Je feiner die Schattierung, desto wichtiger sind Platz und gute Referenzbilder."
+  },
+  {
+    "id": "hover-realism-3",
+    "trigger": "hover:realism",
+    "pose": "tattoo",
+    "text": "Licht, Schatten, Tiefe – fast wie ein Foto unter der Haut. Nichts für Eilige, aber das Ergebnis spricht für sich."
+  },
+  {
+    "id": "hover-coverup-1",
+    "trigger": "hover:coverup",
+    "pose": "judge",
+    "text": "Jugendsünde? Kein Urteil von mir. Ich trage manchmal rote Haarspangen im Garten, da bin ich ganz still."
+  },
+  {
+    "id": "hover-coverup-2",
+    "trigger": "hover:coverup",
+    "pose": "think",
+    "text": "Bei Cover-ups braucht das neue Motiv meist etwas mehr Fläche und Kontrast. Schick am besten direkt ein Foto vom Alt-Tattoo mit.",
+    "actions": [
+      {
+        "label": "Cover-up anfragen",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "hover-coverup-3",
+    "trigger": "hover:coverup",
+    "pose": "talk",
+    "text": "Es sieht so aus, als soll ein altes Motiv weichen. Vieles lässt sich klug überarbeiten – schaut euch gemeinsam an, was geht."
+  },
+  {
+    "id": "form-start-1",
+    "trigger": "form:start",
+    "pose": "wave",
+    "text": "Ich halte jetzt die Klappe, damit du in Ruhe schreiben kannst. Stichpunkte zu Motiv, Stelle und Größe reichen völlig."
+  },
+  {
+    "id": "form-start-2",
+    "trigger": "form:start",
+    "pose": "blink",
+    "text": "Es sieht so aus, als schreibst du eine Anfrage. Super – ich parke mich stumm in der Ecke, bis du fertig bist."
+  },
+  {
+    "id": "form-start-3",
+    "trigger": "form:start",
+    "pose": "talk",
+    "text": "Kleiner Tipp vorweg: Lieber eine ehrliche Beschreibung als Romanlänge. Und jetzt: Funkstille von mir."
+  },
+  {
+    "id": "idle-1",
+    "trigger": "idle",
+    "pose": "sleep",
+    "text": "Noch da? Oder überlegst du gerade ernsthaft, wohin das Motiv soll? Ich mach derweil kurz die Augen zu."
+  },
+  {
+    "id": "idle-2",
+    "trigger": "idle",
+    "pose": "blink",
+    "text": "Ganz schön still hier. Ich warte geduldig – bin ich gewohnt, manchmal sogar länger als nötig."
+  },
+  {
+    "id": "idle-3",
+    "trigger": "idle",
+    "pose": "think",
+    "text": "Es sieht so aus, als hängst du in Gedanken. Kein Stress. Tattoo-Ideen dürfen ruhig ein paar Minuten ziehen."
+  },
+  {
+    "id": "tab-return-1",
+    "trigger": "tab-return",
+    "pose": "alert",
+    "text": "Ah, da bist du wieder. Kurz Inspiration gesammelt oder nur abgelenkt worden? Ich frag ja nur."
+  },
+  {
+    "id": "tab-return-2",
+    "trigger": "tab-return",
+    "pose": "judge",
+    "text": "Schön, dass du zurück bist. Ich hab hier unten die ganze Zeit die Stellung gehalten – ganz ohne Leckerli."
+  },
+  {
+    "id": "tab-return-3",
+    "trigger": "tab-return",
+    "pose": "happy",
+    "text": "Willkommen zurück im richtigen Tab. Falls du gerade ein Referenzbild gefunden hast: merk es dir für die Anfrage.",
+    "actions": [
+      {
+        "label": "Zur Anfrage",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "poke-1",
+    "trigger": "poke",
+    "pose": "alert",
+    "text": "Ja? Ich bin wach. Wenn du Orientierung brauchst: Unten findest du direkt Galerie, Preise und Anfrage.",
+    "actions": [
+      {
+        "label": "Galerie",
+        "href": "#gallery"
+      },
+      {
+        "label": "Anfrage",
+        "href": "#booking"
+      }
+    ]
+  },
+  {
+    "id": "poke-2",
+    "trigger": "poke",
+    "pose": "judge",
+    "text": "Du tippst mich einfach so an? Ohne Leckerli? Mutig. Na gut – wie kann ich dir weiterhelfen?",
+    "actions": [
+      {
+        "label": "Zu den FAQs",
+        "href": "#faq"
+      }
+    ]
+  },
+  {
+    "id": "poke-3",
+    "trigger": "poke",
+    "pose": "raincoat",
+    "text": "Dieser Blick? Den heb ich mir eigentlich für meinen gelben Regenmantel auf. Aber bei Dauer-Klicken mach ich eine Ausnahme."
+  },
+  {
+    "id": "poke-4",
+    "trigger": "poke",
+    "pose": "happy",
+    "text": "Kraulen über den Bildschirm klappt technisch leider noch nicht. Ein Klick auf meine Nase zählt aber als guter Versuch."
+  },
+  {
+    "id": "poke-5",
+    "trigger": "poke",
+    "pose": "talk",
+    "text": "Nein, ich habe keine Pompons an den Beinen. Ich bin ein ernstzunehmender Studio-Königspudel, kein Zirkuspony."
+  },
+  {
+    "id": "poke-6",
+    "trigger": "poke",
+    "pose": "blink",
+    "text": "Es sieht so aus, als ob du einen Hund anklickst statt ein Motiv auszusuchen. Ich versteh das völlig."
+  },
+  {
+    "id": "poke-7",
+    "trigger": "poke",
+    "pose": "tattoo",
+    "text": "Wenn ich tätowieren könnte, hätten alle nur Knochen und Bälle auf dem Arm. Gut, dass ich nur hier unten sitze."
+  },
+  {
+    "id": "poke-8",
+    "trigger": "poke",
+    "pose": "think",
+    "text": "Suchst du etwas Bestimmtes? Öffnungszeiten ({{oeffnungszeiten}}) und alle Basics stehen direkt in den Infos.",
+    "actions": [
+      {
+        "label": "Preise",
+        "href": "#prices"
+      },
+      {
+        "label": "Pflege",
+        "href": "#aftercare"
+      }
+    ]
+  },
+  {
+    "id": "dismiss-1",
+    "trigger": "dismiss",
+    "pose": "sleep",
+    "text": "Verstanden, ich leg mich hin. Ein Klick auf mich, und ich bin sofort wieder da."
+  },
+  {
+    "id": "dismiss-2",
+    "trigger": "dismiss",
+    "pose": "raincoat",
+    "text": "Okay, ich halt die Schnauze. Ich merk mir das für ein paar Tage – ganz ohne beleidigt zu sein. Fast."
+  },
+  {
+    "id": "dismiss-3",
+    "trigger": "dismiss",
+    "pose": "judge",
+    "text": "Ruhemodus an. Ich rolle mich hier klein zusammen – falls du es dir anders überlegst, weck mich einfach."
+  }
+]

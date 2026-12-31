@@ -1,0 +1,22 @@
+{
+  "name": "pink-poodle-ink",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/draw-simple.mjs && node tools/draw-fido.mjs && node tools/draw-office-flach.mjs && node tools/build-skins.mjs && node tools/build.mjs",
+    "build:js": "node tools/build.mjs",
+    "build:skins": "node tools/build-skins.mjs",
+    "cutout": "node tools/cutout-photos.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.2",
+    "@fontsource/ultra": "^6.0.0",
+    "@imgly/background-removal-node": "^1.4.5",
+    "clippyjs": "^0.1.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}
