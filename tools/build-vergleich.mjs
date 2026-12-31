@@ -10,11 +10,11 @@ const POSES = { idle: 'Ruhig', glance: 'Blick nach rechts', blink: 'Blinzeln', t
 const GROUPS = [
   ['Halbprofil, flach und schmal', [['fido-spange', 'Schwarz, pinke Haarspange'], ['fido-tuch', 'Schwarz, pinkes Halstuch'], ['fido-pink', 'Ganz pink']]],
   ['Office-97-Haltung, flach gezeichnet', [['office-flach', 'Ganz schwarz'], ['office-flach-spange', 'Schwarz, pinke Haarspange'], ['office-flach-pink', 'Ganz pink']]],
+  ['Office 97, detailliert', [['office97-seitenblick', 'Schlanker, Blick zur Seite'], ['office97', 'Frontal'], ['office97-halsband', 'Frontal, mit Halsband'], ['alt', 'Erste Fassung, braune Schnauze']]],
   ['Wolke: Comic mit Lockenwolken', [['wolke-akzent', 'Schwarz, pinke Haarspange'], ['wolke-pink', 'Ganz pink']]],
   ['Strich: Comic mit Kringellocken', [['strich-schwarz', 'Schwarz, pinke Haare'], ['strich-akzent', 'Hell, pinke Haare']]],
   ['Form: nur glatte Formen', [['form-akzent', 'Schwarz, pinke Haare'], ['form-pink', 'Ganz pink']]],
   ['Linolschnitt, von Neon', [['neon-akzent', 'Schwarz, pinke Haarspange'], ['neon-pink', 'Ganz pink']]],
-  ['Office 97, detailliert', [['office97-seitenblick', 'Schlanker, Blick zur Seite'], ['office97', 'Frontal'], ['office97-halsband', 'Frontal, mit Halsband'], ['alt', 'Erste Fassung, braune Schnauze']]],
   ['Andere Ideen', [['flash', 'Old-School-Tattoo'], ['paperclip', 'Büroklammer'], ['photo', 'Echte Fotos']]],
 ];
 const listed = GROUPS.flatMap(([, r]) => r.map(([id]) => id)), missing = Object.keys(skins).filter((id) => !listed.includes(id));
@@ -92,9 +92,10 @@ ${body}
 `);
 
 // Vorschaubild für Messenger
-const pick = ['fido-spange/idle', 'office-flach-spange/idle', 'fido-pink/judge', 'office-flach-pink/idle', 'fido-tuch/raincoat'];
+const V = 'assets/vector/', P = 'assets/processed/';
+const pick = [V + 'fido-spange/idle.svg', P + 'office97-seitenblick/idle.png', V + 'office-flach-spange/idle.svg', P + 'office97/happy.png', V + 'fido-pink/judge.svg'];
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#ff8fbf' } }).composite(await Promise.all(pick.map(async (p, i) => {
-  const input = await sharp(`assets/vector/${p}.svg`, { density: 200 }).trim().resize({ height: 470 }).extend({ left: 150, right: 150, background: '#0000' }).png().toBuffer();
+  const input = await sharp(p, { density: 200 }).trim().resize({ height: 470 }).extend({ left: 150, right: 150, background: '#0000' }).png().toBuffer();
   const w = (await sharp(input).metadata()).width, x = Math.floor((w - 232) / 2);
   return { input: await sharp(input).extract({ left: x, top: 0, width: 232, height: 470 }).png().toBuffer(), left: 20 + i * 232, top: 90 };
 }))).png({ palette: true }).toFile('demo/vorschau.png');
